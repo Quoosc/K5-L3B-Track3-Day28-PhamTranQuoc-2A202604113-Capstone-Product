@@ -38,4 +38,4 @@ PY
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-_(điền)_
+Chưa quay video dự phòng cho nhịp 2 và nhịp 3; nếu mạng đứt khi demo thì chạy lại các lệnh trong mục "Lệnh chạy live" trên máy đã cài sẵn.
