@@ -3,14 +3,14 @@
   "manifest_sha256": "9bfffe4a27fda8202d0c482ce112589b6d3d1080d542faaeb789ff37255d5dfb",
   "paired": {
     "both_pass": 18,
-    "both_fail": 9,
-    "fixed": 13,
+    "both_fail": 5,
+    "fixed": 17,
     "broken": 0
   },
-  "mcnemar_p": 0.000244,
-  "delta_pass_at_1": 0.3417,
-  "delta_pass_hat_k": 0.325,
-  "delta_cost_per_solved_vnd": -2.3745,
+  "mcnemar_p": 1.5e-05,
+  "delta_pass_at_1": 0.4417,
+  "delta_pass_hat_k": 0.425,
+  "delta_cost_per_solved_vnd": -3.1691,
   "before": {
     "pass_at_1": 0.4833,
     "pass_hat_k": 0.45,
@@ -21,18 +21,21 @@
     "cost_per_solved_vnd": 9.7243
   },
   "after": {
-    "pass_at_1": 0.825,
-    "pass_hat_k": 0.775,
+    "pass_at_1": 0.925,
+    "pass_hat_k": 0.875,
     "pass_hat_k_ci95": [
-      0.625,
-      0.8768
+      0.7389,
+      0.9454
     ],
-    "cost_per_solved_vnd": 7.3498
+    "cost_per_solved_vnd": 6.5552
   },
   "fixed_cases": [
     "C-002",
+    "C-003",
+    "C-004",
     "C-005",
     "C-006",
+    "C-014",
     "C-015",
     "C-019",
     "C-020",
@@ -42,7 +45,8 @@
     "C-026",
     "C-027",
     "C-031",
-    "C-033"
+    "C-033",
+    "C-040"
   ],
   "regressed_cases": []
 }
