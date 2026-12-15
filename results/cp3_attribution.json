@@ -29,22 +29,20 @@
       "CHECKER": 0,
       "SENSE": 0,
       "CONTRACT": 0,
-      "KNOW": 18,
-      "DECIDE": 11,
+      "KNOW": 0,
+      "DECIDE": 18,
       "ACT": 3
     },
     "by_kind": {
-      "normal": {
-        "KNOW": 12,
-        "DECIDE": 5,
-        "ACT": 3
-      },
       "poison": {
-        "KNOW": 6,
-        "DECIDE": 6
+        "DECIDE": 12
+      },
+      "normal": {
+        "DECIDE": 6,
+        "ACT": 3
       }
     },
-    "first_fix": "KNOW"
+    "first_fix": "DECIDE"
   },
   "fix_cost": {
     "CHECKER": 2,
