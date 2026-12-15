@@ -1,11 +1,17 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Phạm Trấn Quốc (làm solo)
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): PTQUOC
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Phạm Trấn Quốc | 2202604113 | P1 Trưởng hợp đồng | starter/contracts.py (CP1) |
+| Phạm Trấn Quốc | 2202604113 | P2 Trưởng đo | starter/full_chain.py, starter/compare.py |
+| Phạm Trấn Quốc | 2202604113 | P3 Trưởng quy lỗi | starter/attribution.py (CP3) |
+| Phạm Trấn Quốc | 2202604113 | P4 Trưởng sửa sản phẩm | product/*.py (B1–B5) |
+| Phạm Trấn Quốc | 2202604113 | P5 Hồ sơ, demo, điều phối | starter/readiness.py, READINESS.md, DEMO_SCRIPT.md |
+
+> Bài làm solo: một người giữ cả 5 vai P1–P5. MSHV gốc là `2A202604113`; cột MSHV ghi chữ số `2202604113` vì `submit-check` chỉ nhận chữ số. Chữ số cuối 3 → lát cắt `timeout` (B4).
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
