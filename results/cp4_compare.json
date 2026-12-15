@@ -7,7 +7,7 @@
     "fixed": 22,
     "broken": 0
   },
-  "mcnemar_p": 0.0,
+  "mcnemar_p": 4.76837158203125e-07,
   "delta_pass_at_1": 0.5167,
   "delta_pass_hat_k": 0.55,
   "delta_cost_per_solved_vnd": -3.6607,
