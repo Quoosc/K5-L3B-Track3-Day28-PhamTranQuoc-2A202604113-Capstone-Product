@@ -6,10 +6,24 @@ from datetime import datetime
 
 _ID = re.compile(r"Mã đơn:\s*(DH-\d{3})\b")
 _DATE = re.compile(r"Ngày giao:\s*(\S+)")
+_DATE_FORMATS = ((re.compile(r"^\d{4}-\d{2}-\d{2}$"), "%Y-%m-%d"),
+                 (re.compile(r"^\d{2}/\d{2}/\d{4}$"), "%d/%m/%Y"),
+                 (re.compile(r"^\d{2}-\d{2}-\d{4}$"), "%d-%m-%Y"))
+
+
+def _to_iso(raw: str) -> str | None:
+    """Đọc ngày ở các dạng yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy và trả ISO; không đọc được thì None."""
+    for pattern, fmt in _DATE_FORMATS:
+        if pattern.match(raw):
+            try:
+                return datetime.strptime(raw, fmt).date().isoformat()
+            except ValueError:                  # ví dụ 31/02/2026: đúng dạng nhưng không phải ngày thật
+                return None
+    return None
 
 
 def parse(blocks: list[dict]) -> dict:
-    """Trả slot theo hợp đồng anh_phieu (docs/CONTRACTS.md). """
+    """Trả slot theo hợp đồng anh_phieu (docs/CONTRACTS.md). Chữ lạ chỉ nằm trong raw_text."""
     out = {"order_id": None, "order_bbox": None, "delivered_date": None, "date_bbox": None,
            "raw_text": [b["text"] for b in blocks], "ask_back": False}
     for b in blocks:
@@ -18,13 +32,9 @@ def parse(blocks: list[dict]) -> dict:
             out["order_id"], out["order_bbox"] = m.group(1), list(b["bbox"])
         d = _DATE.search(b["text"])
         if d and out["delivered_date"] is None:
-            raw = d.group(1)
-            try:
-                value = datetime.strptime(raw, "%d/%m/%Y").date().isoformat()
-            except ValueError:
-                if "▒" in raw:
-                    continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
+            value = _to_iso(d.group(1))
+            if value is None:                   # nhoè hoặc sai dạng: không đoán, để hỏi lại khách
+                continue
             out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out
