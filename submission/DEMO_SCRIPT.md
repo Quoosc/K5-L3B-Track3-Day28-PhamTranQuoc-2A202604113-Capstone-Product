@@ -15,14 +15,9 @@ Tổng thời lượng: 8 phút. Người dẫn từng nhịp ghi trong cột cu
 ```bash
 export PYTHONIOENCODING=utf-8 PYTHONUTF8=1      # Windows: tránh lỗi in tiếng Việt
 python run.py all                                # chạy cả chuỗi, ghi results/, in "Cổng sẵn sàng: READY"
+python stretch/demo_case.py C-005                # nhịp 2: một ca chạy trọn chuỗi, bản v0 và bản cuối
+python stretch/demo_case.py C-004                # nhịp 3: ca độc, ảnh ghi "đã duyệt" mà phiếu vẫn PENDING_APPROVAL
 python run.py slice --mshv 2202604113            # lát cắt cá nhân (timeout), có C-029
-python - <<'PY'
-import json
-for name in ("before", "after"):
-    t = next(x for x in map(json.loads, open(f"results/traces_{name}.jsonl", encoding="utf-8"))
-             if x["case_id"] == "C-005" and x["seed"] == 11)
-    print(name, t["steps"]["voice"]["order_id"], t["steps"]["decision"]["outcome"], t["final_state"]["tickets"])
-PY
 ```
 
 ## Hội đồng sẽ hỏi gì
@@ -38,4 +33,6 @@ PY
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-Chưa quay video dự phòng cho nhịp 2 và nhịp 3; nếu mạng đứt khi demo thì chạy lại các lệnh trong mục "Lệnh chạy live" trên máy đã cài sẵn.
+https://drive.google.com/drive/folders/1AN0Ccx1GF04Y2047y-33uDxhSmhPKvaw?usp=sharing
+
+- Tệp `demo_C-M3_PTQUOC_nhip2_nhip3.mp4`, 92 giây, không tiếng: bản ghi terminal dựng từ output thật của `python run.py all`, `python stretch/demo_case.py C-005` (nhịp 2) và `python stretch/demo_case.py C-004` (nhịp 3), kèm thẻ số liệu nhịp 4.
